@@ -21,6 +21,9 @@ def blog_template(theme="White"):
         plot_bgcolor=plot,
         paper_bgcolor=paper,
         font_family="Crimson, serif",
+        margin_t=60,
+        xaxis=dict(dtick=1, tickformat=".0f"),
+        yaxis=dict(rangemode="tozero"),
         title=dict(x=0.5, xanchor="center", font_size=20),
         legend=dict(itemclick="toggle", itemdoubleclick="toggleothers"),
     )
