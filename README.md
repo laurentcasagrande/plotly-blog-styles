@@ -49,7 +49,7 @@ fig.update_layout(title_font_color="red")
 
 # Apply custom Plotly styling for my blog on casagrande.de and export both themes.
 # Fall back to default Plotly styling if the package is not installed.
-# Installation: <GitHub link>
+# Installation: https://github.com/laurentcasagrande/plotly-blog-styles/
 try:
     from plotly_blog_styles import export_chart
 except ModuleNotFoundError as exc:
