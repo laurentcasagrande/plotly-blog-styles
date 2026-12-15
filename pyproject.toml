@@ -8,4 +8,4 @@ version = "0.1.0"
 dependencies = ["plotly>=5"]
 
 [tool.setuptools]
-py-modules = ["blog_plotly"]
+py-modules = ["plotly_blog_styles"]
