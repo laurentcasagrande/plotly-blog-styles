@@ -33,7 +33,7 @@ def blog_template(theme="White"):
     return template
 
 
-def render_chart(fig, stem=None, *, show=True, save=False, format="json"):
+def render_chart(fig, stem=None, *, show=True, save=False, format="json", **kwargs):
     """Show or save both themes without changing the original figure."""
     chart = go.Figure(fig)
 
@@ -55,7 +55,7 @@ def render_chart(fig, stem=None, *, show=True, save=False, format="json"):
         chart.layout.template = blog_template(theme)
 
         if save:
-            writer(stem.parent / f"{stem.name}{theme}.{format}")
+            writer(stem.parent / f"{stem.name}{theme}.{format}", **kwargs)
 
         if show:
             chart.show()

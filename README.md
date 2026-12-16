@@ -26,7 +26,7 @@ python -m pip install -e .
 
 ## Functions
 
-### `render_chart(fig, stem=None, *, show=True, save=False, format="json")`
+### `render_chart(fig, stem=None, *, show=True, save=False, format="json", **kwargs)`
 
 Preview or save both the White and Dark versions of a chart. The original figure stays unchanged. By default, both versions are displayed without saving any files.
 
@@ -37,6 +37,7 @@ Preview or save both the White and Dark versions of a chart. The original figure
 - **`format`** (str, optional, default: `"json"`) - Output file format. 
   - Interactive formats: `"json"`, `"html"`.
   - Static formats: `"png"`, `"jpg"`, `"jpeg"`, `"webp"`, `"svg"` and `"pdf"`.
+- **`**kwargs`** – Extra keyword arguments go to the selected Plotly writer when saving. For example, `width` and `height` set the exported image dimensions in pixels without changing the preview.
 
 **Note:** Static exports require Chrome or Chromium to be installed.
 
@@ -86,18 +87,15 @@ except ModuleNotFoundError as exc:
         raise
 
     print("plotly_blog_styles not installed. Using default styling.")
-    fig.write_image(f"{output_path}.svg")
+    fig.write_image(f"{output_path}.svg", width=900, height=450)
     fig.show()
 else:
-    render_chart(fig, output_path, show=True, save=True, format="svg")
+    render_chart(fig, output_path, show=True, save=True, format="svg", width=900, height=450)
 ```
 
 With `plotly_blog_styles` installed, the example previews both themes and writes `Results/IrisPlotWhite.svg` and `Results/IrisPlotDark.svg` relative to the current working directory.
 
-### White theme
-
-![Sepal Length Distribution — White theme](Results/IrisPlotWhite.svg)
-
-### Dark theme
-
-![Sepal Length Distribution — Dark theme](Results/IrisPlotDark.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Results/IrisPlotDark.svg">
+  <img src="Results/IrisPlotWhite.svg" alt="Cumulative distribution of sepal length by iris species">
+</picture>
