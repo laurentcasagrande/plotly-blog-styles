@@ -33,13 +33,17 @@ def blog_template(theme="White"):
     return template
 
 
-def export_chart(fig, stem, *, show=False):
-    """Save light and dark JSON files without changing the original figure."""
-    stem = Path(stem)
-    stem.parent.mkdir(parents=True, exist_ok=True)
+def render_chart(fig, stem=None, *, show=False, save=True):
+    """Show or save both themes without changing the original figure."""
+    if save:
+        if stem is None:
+            raise ValueError("stem is required when save=True")
+        stem = Path(stem)
+        stem.parent.mkdir(parents=True, exist_ok=True)
     chart = go.Figure(fig)
     for theme in THEMES:
         chart.layout.template = blog_template(theme)
-        chart.write_json(stem.parent / f"{stem.name}{theme}.json")
+        if save:
+            chart.write_json(stem.parent / f"{stem.name}{theme}.json")
         if show:
             chart.show()

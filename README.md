@@ -24,12 +24,35 @@ python -m pip install -e .
 ```
 
 
+## Functions
+
+### `render_chart(fig, stem=None, *, show=False, save=True)`
+
+Preview or save both the White and Dark versions of a chart. The original figure stays unchanged.
+
+- **fig** (Plotly figure, required) – The chart to style.
+- **stem** (str or Path, optional only when `save=False`) – Output path without the extension. For example, `"chart"` produces `chartWhite.json` and `chartDark.json`.
+- **show** (bool, optional) – Set to `True` to display both versions.
+- **save** (bool, optional) – Set to `False` to skip writing JSON files.
+
+Pass `show` and `save` by name, as in `render_chart(fig, show=True, save=False)`.
+
+### `blog_template(theme="White")`
+
+Return a Plotly template for a single theme.
+
+- **theme** (str, optional) – Use `"White"` (default) or `"Dark"`.
+
+```python
+from plotly_blog_styles import blog_template
+
+fig.update_layout(template=blog_template("Dark"))
+```
+
 ## Example for usage in a project
 
 ```python
 import plotly.express as px
-
-output_path = "Results/IrisPlot"
 
 fig = px.scatter(
     px.data.iris(),
@@ -47,11 +70,13 @@ fig = px.scatter(
 # Override individual styling properties as needed.
 fig.update_layout(title_font_color="red")
 
+output_path = "Results/IrisPlot"
+
 # Apply custom Plotly styling for my blog on casagrande.de and export both themes.
 # Fall back to default Plotly styling if the package is not installed.
 # Installation: https://github.com/laurentcasagrande/plotly-blog-styles/
 try:
-    from plotly_blog_styles import export_chart
+    from plotly_blog_styles import render_chart
 except ModuleNotFoundError as exc:
     if exc.name != "plotly_blog_styles":
         raise
@@ -60,7 +85,7 @@ except ModuleNotFoundError as exc:
     fig.write_json(f"{output_path}.json")
     fig.show()
 else:
-    export_chart(fig, output_path, show=True)
+    render_chart(fig, output_path, show=True, save=True)
 ```
 
-With `blog_plotly` installed, the example previews both themes and writes `Results/IrisPlotWhite.json` and `Results/IrisPlotDark.json` relative to the current working directory. 
+With `plotly_blog_styles` installed, the example previews both themes and writes `Results/IrisPlotWhite.json` and `Results/IrisPlotDark.json` relative to the current working directory.
