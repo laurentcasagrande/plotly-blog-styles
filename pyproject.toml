@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "plotly-blog-styles"
-version = "0.3.0"
-dependencies = ["plotly>=5"]
+version = "0.4.0"
+dependencies = ["plotly>=6.1.1", "kaleido>=1"]
 
 [tool.setuptools]
 py-modules = ["plotly_blog_styles"]

@@ -1,6 +1,6 @@
 # Plotly styles for casagrande.de
 
-This project provides custom Plotly styles for [casagrande.de](https://casagrande.de) ([GitHub](https://github.com/laurentcasagrande/casagrande.de)) and exports Plotly charts as JSON files with light and dark themes.
+This project provides custom Plotly styles for [casagrande.de](https://casagrande.de) ([GitHub](https://github.com/laurentcasagrande/casagrande.de)) and supports light and dark chart exports in interactive and static formats.
 ## Installation
 
 Install directly from GitHub:
@@ -26,22 +26,28 @@ python -m pip install -e .
 
 ## Functions
 
-### `render_chart(fig, stem=None, *, show=False, save=True)`
+### `render_chart(fig, stem=None, *, show=True, save=False, format="json")`
 
-Preview or save both the White and Dark versions of a chart. The original figure stays unchanged.
+Preview or save both the White and Dark versions of a chart. The original figure stays unchanged. By default, both versions are displayed without saving any files.
 
-- **fig** (Plotly figure, required) – The chart to style.
-- **stem** (str or Path, optional only when `save=False`) – Output path without the extension. For example, `"chart"` produces `chartWhite.json` and `chartDark.json`.
-- **show** (bool, optional) – Set to `True` to display both versions.
-- **save** (bool, optional) – Set to `False` to skip writing JSON files.
+- **`fig`** (Plotly Figure, required) - The chart to style.
+- **`stem`** (str or Path, required when `save=True`, default: `None`) - Output path without the extension.
+- **`show`** (bool, optional, default: `True`) - Display both chart versions.
+- **`save`** (bool, optional, default: `False`) - Save both chart versions to files.
+- **`format`** (str, optional, default: `"json"`) - Output file format. 
+  - Interactive formats: `"json"`, `"html"`.
+  - Static formats: `"png"`, `"jpg"`, `"jpeg"`, `"webp"`, `"svg"` and `"pdf"`.
 
-Pass `show` and `save` by name, as in `render_chart(fig, show=True, save=False)`.
+**Note:** Static exports require Chrome or Chromium to be installed.
+
+Pass `show`, `save` and `format` as keyword arguments, as in
+`render_chart(fig, show=True, save=False, format="json")`.
 
 ### `blog_template(theme="White")`
 
 Return a Plotly template for a single theme.
 
-- **theme** (str, optional) – Use `"White"` (default) or `"Dark"`.
+- **`theme`** (str, optional, default: `"White"`) - Supported values: `"White"` and `"Dark"`.
 
 ```python
 from plotly_blog_styles import blog_template
@@ -49,7 +55,7 @@ from plotly_blog_styles import blog_template
 fig.update_layout(template=blog_template("Dark"))
 ```
 
-## Example for usage in a project
+## Usage example
 
 ```python
 import plotly.express as px
