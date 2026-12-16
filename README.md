@@ -60,21 +60,19 @@ fig.update_layout(template=blog_template("Dark"))
 ```python
 import plotly.express as px
 
-fig = px.scatter(
+fig = px.ecdf(
     px.data.iris(),
-    x="petal_length",
-    y="petal_width",
+    x="sepal_length",
     color="species",
-    title="Iris Petal Measurements",
+    title="Sepal Length Distribution",
     labels={
-        "petal_length": "Petal length (cm)",
-        "petal_width": "Petal width (cm)",
+        "sepal_length": "Sepal length (cm)",
         "species": "Species",
     },
 )
 
-# Override individual styling properties as needed.
-fig.update_layout(title_font_color="red")
+# Optional styling overrides.
+fig.update_yaxes(title="Cumulative proportion", tickformat=".0%")
 
 output_path = "Results/IrisPlot"
 
@@ -88,10 +86,18 @@ except ModuleNotFoundError as exc:
         raise
 
     print("plotly_blog_styles not installed. Using default styling.")
-    fig.write_json(f"{output_path}.json")
+    fig.write_image(f"{output_path}.svg")
     fig.show()
 else:
-    render_chart(fig, output_path, show=True, save=True)
+    render_chart(fig, output_path, show=True, save=True, format="svg")
 ```
 
-With `plotly_blog_styles` installed, the example previews both themes and writes `Results/IrisPlotWhite.json` and `Results/IrisPlotDark.json` relative to the current working directory.
+With `plotly_blog_styles` installed, the example previews both themes and writes `Results/IrisPlotWhite.svg` and `Results/IrisPlotDark.svg` relative to the current working directory.
+
+### White theme
+
+![Sepal Length Distribution — White theme](Results/IrisPlotWhite.svg)
+
+### Dark theme
+
+![Sepal Length Distribution — Dark theme](Results/IrisPlotDark.svg)
